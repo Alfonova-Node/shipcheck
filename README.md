@@ -15,6 +15,13 @@ It ships three surfaces from one scoring engine:
 
 One engine, three ways to ask. No dashboards to maintain, no status meeting required.
 
+## Demo
+
+- 95-second narrated demo: https://alfonova-node.github.io/shipcheck/demo/demo.mp4
+- Support: https://alfonova-node.github.io/shipcheck/support.html
+- Privacy policy: https://alfonova-node.github.io/shipcheck/privacy.html
+- Terms of service: https://alfonova-node.github.io/shipcheck/terms.html
+
 ---
 
 ## Why

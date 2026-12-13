@@ -78,7 +78,8 @@ app uses:
 
 ## Demo video
 
-`<VIDEO_URL>` - script in `docs/demo-script.md`.
+https://alfonova-node.github.io/shipcheck/demo/demo.mp4 (95 seconds, narrated). The slide
+deck is at `docs/demo/slides.html`; the script is in `docs/demo-script.md`.
 
 ## Repo
 
