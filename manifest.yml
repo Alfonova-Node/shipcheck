@@ -10,7 +10,7 @@ modules:
       resolver:
         function: resolver
       title: ShipCheck
-      viewportSize: medium
+      icon: icon.png
 
   action:
     - key: get-release-readiness
