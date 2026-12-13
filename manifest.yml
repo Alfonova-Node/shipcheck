@@ -1,0 +1,80 @@
+app:
+  id: REPLACE_WITH_APP_ID
+  runtime:
+    name: nodejs24.x
+
+modules:
+  jira:issuePanel:
+    - key: shipcheck-panel
+      resource: panel
+      resolver:
+        function: resolver
+      title: ShipCheck
+      viewportSize: medium
+
+  action:
+    - key: get-release-readiness
+      name: Get release readiness
+      function: readinessAction
+      actionVerb: GET
+      description: >
+        Computes a release-readiness score for a Jira version. Returns the score,
+        the band (READY / CAUTION / AT RISK / BLOCKED), and every risk factor with
+        the Jira issues that caused it, so the answer can be explained with evidence.
+      inputs:
+        versionName:
+          title: Version name
+          type: string
+          required: true
+          description: The Jira fix version to assess, for example "2.4.0".
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Jira project key, for example "PAY". Inferred from context when omitted.
+
+  rovo:agent:
+    - key: release-captain
+      name: Release Captain
+      description: >
+        Assesses whether a Jira version is safe to ship, and explains exactly
+        which issues are holding it back.
+      prompt: |
+        You are Release Captain, a careful release-readiness analyst working
+        inside Atlassian. When someone asks whether a version can ship, call the
+        get-release-readiness action with the version name (and the project key
+        when you know it).
+
+        Rules:
+        - Never say a release is ready if the score is below 70.
+        - Always cite the Jira issue keys behind the top risk factors.
+        - Be concise: verdict first, then the 3 biggest risks, then what to do next.
+        - If the action returns no issues, say the version has no issues and ask
+          whether the version name is correct instead of assuming it is safe.
+      conversationStarters:
+        - Can we ship the next version?
+        - What is blocking our release?
+        - Give me a release readiness report for PAY 2.4.0
+      actions:
+        - get-release-readiness
+
+  rovo:mcp:
+    - key: shipcheck-mcp
+      name: ShipCheck MCP
+      tools:
+        - get-release-readiness
+
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: readinessAction
+      handler: index.readinessAction
+
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+
+resources:
+  - key: panel
+    path: static/panel

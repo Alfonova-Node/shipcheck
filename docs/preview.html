@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ShipCheck preview</title>
+    <link rel="stylesheet" href="../static/panel/styles.css" />
+  </head>
+  <body>
+    <main class="app" style="max-width: 360px">
+      <div class="header">
+        <div class="logo">S</div>
+        <div>
+          <h1 class="header__title">ShipCheck</h1>
+          <p class="header__subtitle">Release readiness, with evidence</p>
+        </div>
+      </div>
+
+      <div class="version-bar">
+        <select class="select"><option>2.4.0</option></select>
+        <button class="button">Refresh</button>
+      </div>
+
+      <section class="card">
+        <div class="score">
+          <div class="score-ring" style="--pct: 52; --ring: #f18d13">
+            <div class="score-ring__inner">
+              <div class="score-ring__value">52</div>
+              <div class="score-ring__max">/ 100</div>
+            </div>
+          </div>
+          <div class="score-meta">
+            <span class="pill pill--warning">At risk</span>
+            <p class="score-summary">9 open issue(s) and 4 risk factor(s). At risk.</p>
+            <div class="totals">
+              <div class="total"><div class="total__value">9</div><div class="total__label">Open</div></div>
+              <div class="total"><div class="total__value">14</div><div class="total__label">Done</div></div>
+              <div class="total"><div class="total__value">3</div><div class="total__label">Blocking</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title"><span>Risk factors</span><span>4</span></h2>
+        <div class="factor">
+          <div class="factor__head">
+            <span class="factor__dot factor__dot--critical"></span>
+            <span class="factor__label">Unresolved release blockers</span>
+            <span class="factor__impact">-36</span>
+          </div>
+          <div class="factor__count">2 issues</div>
+          <div class="evidence">
+            <button class="issue-chip">PAY-142</button>
+            <button class="issue-chip">PAY-155</button>
+          </div>
+        </div>
+        <div class="factor">
+          <div class="factor__head">
+            <span class="factor__dot factor__dot--critical"></span>
+            <span class="factor__label">Open incidents in this release</span>
+            <span class="factor__impact">-12</span>
+          </div>
+          <div class="factor__count">1 issue</div>
+          <div class="evidence"><button class="issue-chip">PAY-201</button></div>
+        </div>
+        <div class="factor">
+          <div class="factor__head">
+            <span class="factor__dot factor__dot--high"></span>
+            <span class="factor__label">Open high-priority bugs</span>
+            <span class="factor__impact">-10</span>
+          </div>
+          <div class="factor__count">1 issue</div>
+          <div class="evidence"><button class="issue-chip">PAY-188</button></div>
+        </div>
+        <div class="factor">
+          <div class="factor__head">
+            <span class="factor__dot factor__dot--medium"></span>
+            <span class="factor__label">Overdue open issues</span>
+            <span class="factor__impact">-6</span>
+          </div>
+          <div class="factor__count">2 issues</div>
+          <div class="evidence">
+            <button class="issue-chip">PAY-160</button>
+            <button class="issue-chip">PAY-177</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        <span>Updated 13/12/2026, 15.42</span>
+        <span class="footer__actions"><button class="link-button">Copy report</button></span>
+      </div>
+    </main>
+  </body>
+</html>

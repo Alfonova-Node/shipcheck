@@ -1,0 +1,20 @@
+{
+  "name": "shipcheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Release readiness with evidence, for Jira - with a Rovo agent and an MCP tool.",
+  "scripts": {
+    "build": "esbuild static/panel/main.js --bundle --minify --sourcemap --outfile=static/panel/main.bundle.js",
+    "test": "node --test tests/*.test.js",
+    "verify": "npm run test && npm run build"
+  },
+  "dependencies": {
+    "@forge/api": "^6.0.0",
+    "@forge/bridge": "^5.0.0",
+    "@forge/resolver": "^1.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
