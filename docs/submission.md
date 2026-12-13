@@ -65,7 +65,18 @@ Atlassian Forge, Jira REST API, Rovo, MCP, Node.js 24, JavaScript, esbuild, Cust
 
 ## Installation link
 
-`<FORGE_SHARE_LINK>` - replace after `forge deploy` + `forge install`.
+`<FORGE_SHARE_LINK>` - generate from the developer console (Distribution > Sharing) after
+`forge deploy -e production`. The app id is
+`ari:cloud:ecosystem::app/f4487975-56ad-4c9c-bdcf-8241619c7de2`.
+
+## Live validation
+
+The scoring engine was run against a real Jira Cloud site through the same Search API the
+app uses:
+
+- `MOBL / Version 1.0` - **83/100, CAUTION** (9 issues, 7 open): 3 overdue issues and 4
+  stale in-progress issues.
+- `PLAT / Alpha` - **100/100, READY**.
 
 ## Demo video
 

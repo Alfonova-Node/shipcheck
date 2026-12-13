@@ -11,10 +11,12 @@ Show a Jira version with a blocker, an incident, and a bug blocked by a migratio
 
 ## 0:20 - 0:50 - The panel
 
-Open an issue with a fix version. The ShipCheck panel shows **52/100 - AT RISK**.
+Open an issue with a fix version. The ShipCheck panel shows **83/100 - CAUTION** for
+MOBL Version 1.0.
 
-> "ShipCheck scores the whole version, not this one issue. 18 points for a blocker,
-> 12 for an open incident, 10 for a high bug. Every point links back to the issue that caused it."
+> "ShipCheck scores the whole version, not this one issue. 9 points for three overdue
+> issues, 8 for four stale in-progress issues. Every point links back to the issue that
+> caused it."
 
 Click one evidence chip - the Jira issue opens.
 
@@ -22,12 +24,12 @@ Click one evidence chip - the Jira issue opens.
 
 Open Rovo, chat with **Release Captain**:
 
-> "Can we ship PAY 2.4.0?"
+> "Can we ship MOBL 1.0?"
 
 The agent calls `get-release-readiness` and answers:
 
-> "No - 52/100, at risk. The top blocker is PAY-142, an unresolved payment retry loop.
-> PAY-201 is an open incident, and PAY-188 is blocked by the DB migration PAY-190."
+> "Ship with caution - 83/100. Three issues are overdue: MOBL-18, MOBL-16, MOBL-14.
+> Four are in progress with no update for 14+ days: MOBL-27, MOBL-17, MOBL-15, MOBL-13."
 
 Point out: the agent never guesses; the action returns the evidence.
 
@@ -35,7 +37,7 @@ Point out: the agent never guesses; the action returns the evidence.
 
 Show the same tool in an external MCP client (Claude/Cursor):
 
-> "get-release-readiness for version 2.4.0"
+> "get-release-readiness for MOBL Version 1.0"
 
 > "This is the bonus: the same action is an MCP tool, so any agent - inside or outside
 > Atlassian - can ask ShipCheck."
