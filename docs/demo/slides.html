@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ShipCheck demo slides</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #081a2b; color: #eaf2ff; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .slide { display: none; width: 1920px; height: 1080px; padding: 96px 120px; flex-direction: column; justify-content: center; position: relative; }
+      .slide.active { display: flex; }
+      .kicker { font-size: 24px; letter-spacing: .18em; text-transform: uppercase; color: #4cc9b0; font-weight: 700; }
+      h1 { font-size: 104px; line-height: 1.02; margin: 24px 0 20px; letter-spacing: -0.03em; }
+      h2 { font-size: 76px; line-height: 1.05; margin: 18px 0 24px; letter-spacing: -0.02em; }
+      p.lead { font-size: 38px; line-height: 1.35; color: #a8c0d8; max-width: 1300px; margin: 0; }
+      .accent { color: #4cc9b0; }
+      .row { display: flex; gap: 64px; align-items: center; }
+      .col { display: flex; flex-direction: column; gap: 20px; }
+      .panel-frame { width: 440px; height: 900px; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.45); flex: none; }
+      .panel-frame iframe { width: 360px; height: 900px; border: 0; transform: scale(1.22); transform-origin: top left; }
+      .callout { border-left: 6px solid #4cc9b0; padding: 16px 24px; font-size: 30px; color: #d7e6f5; background: rgba(76,201,176,.08); border-radius: 0 12px 12px 0; }
+      .callout strong { color: #fff; }
+      pre { font: 26px/1.5 "SFMono-Regular", Consolas, monospace; background: #0d2438; border: 1px solid #1d3b55; border-radius: 18px; padding: 36px 40px; color: #cfe3f5; margin: 0; white-space: pre-wrap; }
+      .term-head { display: flex; gap: 10px; margin-bottom: 18px; }
+      .dot { width: 16px; height: 16px; border-radius: 50%; background: #ff5f57; }
+      .dot:nth-child(2) { background: #febc2e; }
+      .dot:nth-child(3) { background: #28c840; }
+      .bubble { max-width: 1100px; padding: 26px 34px; border-radius: 24px; font-size: 32px; line-height: 1.4; }
+      .user { align-self: flex-end; background: #1f4d78; color: #fff; border-bottom-right-radius: 6px; }
+      .agent { align-self: flex-start; background: #0f2f49; border: 1px solid #1d4a6b; color: #dcebf8; border-bottom-left-radius: 6px; }
+      .agent .name { color: #4cc9b0; font-weight: 700; font-size: 24px; margin-bottom: 8px; letter-spacing: .04em; text-transform: uppercase; }
+      .badge { display: inline-block; padding: 10px 18px; border-radius: 999px; background: rgba(76,201,176,.14); color: #4cc9b0; font-size: 26px; font-weight: 700; }
+      .cards { display: flex; gap: 32px; margin-top: 44px; }
+      .card { flex: 1; background: #0d2438; border: 1px solid #1d3b55; border-radius: 20px; padding: 34px; }
+      .card h3 { margin: 0 0 12px; font-size: 34px; color: #fff; }
+      .card p { margin: 0; font-size: 26px; color: #a8c0d8; line-height: 1.4; }
+      .footer { position: absolute; bottom: 56px; left: 120px; right: 120px; display: flex; justify-content: space-between; font-size: 24px; color: #6f8aa3; }
+      .logo { width: 96px; height: 96px; border-radius: 24px; background: #4cc9b0; color: #062033; display: grid; place-items: center; font-size: 54px; font-weight: 900; margin-bottom: 40px; }
+      .score-big { font-size: 180px; font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
+      .mono { font-family: "SFMono-Regular", Consolas, monospace; }
+      .muted { color: #7f9bb5; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 60px; font-size: 30px; color: #cfe3f5; }
+      .grid2 div { padding: 18px 0; border-bottom: 1px solid #17344c; }
+      .grid2 b { color: #4cc9b0; }
+    </style>
+  </head>
+  <body>
+    <section class="slide" id="s1">
+      <div class="logo">S</div>
+      <div class="kicker">Atlassian Forge · Jira + Rovo + MCP</div>
+      <h1>ShipCheck</h1>
+      <p class="lead">Release readiness, with evidence.<br />Can we ship this version? Now you get a number you can defend.</p>
+    </section>
+
+    <section class="slide" id="s2">
+      <div class="kicker">The problem</div>
+      <h2>Jira says <span class="accent">90% done</span>.<br />That is not the same as safe to ship.</h2>
+      <p class="lead">A version can be almost done and still hide one blocker, one open incident, and three bugs stuck behind an unfinished migration.</p>
+    </section>
+
+    <section class="slide" id="s3">
+      <div class="kicker">1 · Jira issue panel</div>
+      <div class="row" style="margin-top: 40px">
+        <div class="panel-frame"><iframe src="../preview.html" scrolling="no"></iframe></div>
+        <div class="col">
+          <h2 style="font-size: 64px; margin: 0">The whole version,<br />not this one issue.</h2>
+          <div class="callout"><strong>Every deducted point</strong> names the Jira issue that caused it.</div>
+          <div class="callout">Blockers, incidents, overdue work, stale in-progress issues, unassigned highs.</div>
+          <div class="callout">No fix version or a bad name returns <strong>UNKNOWN</strong> - never a fake 100.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="s4">
+      <div class="kicker">Validated on a real Jira Cloud site</div>
+      <h2 style="font-size: 60px; margin-bottom: 40px">Same API, same engine, real data.</h2>
+      <div class="term-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+      <pre>ShipCheck - MOBL Version 1.0
+Score: 83/100 (CAUTION - Ship with caution)
+Issues: 9 total, 7 open, 2 done
+
+Risk factors:
+- Overdue open issues: -9 points (3 issue(s))
+  -> MOBL-18, MOBL-16, MOBL-14
+- In progress with no update for 14+ days: -8 points (4 issue(s))
+  -> MOBL-27, MOBL-17, MOBL-15, MOBL-13
+
+Use the issue keys above as evidence.
+Never claim the release is ready when the score is below 70.</pre>
+    </section>
+
+    <section class="slide" id="s5">
+      <div class="kicker">2 · Release Captain · Rovo agent</div>
+      <div class="col" style="margin-top: 36px; width: 1500px">
+        <div class="bubble user">Can we ship MOBL 1.0?</div>
+        <div class="bubble agent">
+          <div class="name">Release Captain</div>
+          Ship with caution - 83/100. Three issues are overdue: MOBL-18, MOBL-16, MOBL-14.
+          Four are in progress with no update for 14+ days: MOBL-27, MOBL-17, MOBL-15, MOBL-13.
+        </div>
+        <div class="badge">The agent never guesses - the action returns the evidence.</div>
+      </div>
+    </section>
+
+    <section class="slide" id="s6">
+      <div class="kicker">3 · Rovo MCP tool</div>
+      <h2 style="font-size: 60px; margin-bottom: 36px">The same action, for any agent.</h2>
+      <pre>tool: get-release-readiness
+input: { "projectKey": "MOBL", "versionName": "Version 1.0" }
+
+result:
+  score: 83
+  band: CAUTION
+  evidence: ["MOBL-18", "MOBL-16", "MOBL-14",
+             "MOBL-27", "MOBL-17", "MOBL-15", "MOBL-13"]</pre>
+      <p class="lead" style="margin-top: 36px">Inside Atlassian or outside it - the same evidence, one engine.</p>
+    </section>
+
+    <section class="slide" id="s7">
+      <div class="kicker">One engine · three surfaces</div>
+      <h2 style="font-size: 60px">Built with Atlassian Forge.</h2>
+      <div class="cards">
+        <div class="card"><h3>Jira panel</h3><p>Custom UI, vanilla JS + esbuild. A compact score ring, factors, evidence chips.</p></div>
+        <div class="card"><h3>Rovo agent</h3><p>Release Captain answers in natural language and cites the blocking issue keys.</p></div>
+        <div class="card"><h3>MCP tool</h3><p><span class="mono">get-release-readiness</span> exposed to any MCP-compatible client.</p></div>
+      </div>
+      <div class="grid2" style="margin-top: 48px">
+        <div><b>Pure scoring engine</b> - deterministic, 10 unit tests</div>
+        <div><b>Jira REST</b> - search/jql, paginated, capped at 500 issues</div>
+        <div><b>No storage</b> - no database, no cache, no third parties</div>
+        <div><b>Honest bands</b> - READY 85, CAUTION 70, AT RISK 50, BLOCKED</div>
+      </div>
+    </section>
+
+    <section class="slide" id="s8">
+      <div class="logo">S</div>
+      <h1 style="font-size: 92px">Ship with confidence,<br />not vibes.</h1>
+      <p class="lead">ShipCheck - release readiness, with evidence.</p>
+      <p class="lead muted" style="margin-top: 24px">github.com/Alfonova-Node/shipcheck</p>
+    </section>
+
+    <script>
+      const n = new URLSearchParams(location.search).get('slide') || '1';
+      document.getElementById('s' + n)?.classList.add('active');
+    </script>
+  </body>
+</html>
