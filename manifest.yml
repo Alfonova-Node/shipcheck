@@ -1,5 +1,13 @@
 app:
-  id: REPLACE_WITH_APP_ID
+  id: ari:cloud:ecosystem::app/f4487975-56ad-4c9c-bdcf-8241619c7de2
+  rovo:
+    tag: shipchk
+    description: Release readiness with Jira evidence
+    keywords:
+      - release
+      - readiness
+      - jira
+      - mcp
   runtime:
     name: nodejs24.x
 
