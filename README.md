@@ -73,16 +73,37 @@ npm run build   # bundle the Custom UI
 
 ## Deploy
 
+The app is registered as `ari:cloud:ecosystem::app/f4487975-56ad-4c9c-bdcf-8241619c7de2`.
+
 ```bash
 # 1. Log in (email + API token from https://id.atlassian.com/manage-profile/security/api-tokens)
 forge login
 
-# 2. Create the app once, then put the returned id into manifest.yml (app.id)
-forge create
-
-# 3. Deploy and install on your Jira site
+# 2. Deploy to the development environment, then install on a Jira site
 forge deploy
-forge install
+forge install --site your-site.atlassian.net --product Jira
+
+# 3. Promote to production when ready
+forge deploy -e production
+```
+
+## Validate against real Jira data
+
+`scripts/live-report.mjs` calls the same Search API and the same scoring engine without
+the Forge runtime, so you can check a report on a real version before deploying:
+
+```bash
+JIRA_SITE=your-site.atlassian.net \
+ATLASSIAN_EMAIL=you@example.com ATLASSIAN_API_TOKEN=... \
+node scripts/live-report.mjs MOBL "Version 1.0"
+```
+
+Example output from a real Jira Cloud site:
+
+```
+MOBL / Version 1.0 - CAUTION (83/100)
+...
+PLAT / Alpha - READY (100/100)
 ```
 
 Requires `read:jira-work` and `read:jira-user` scopes. ShipCheck only reads Jira data;
